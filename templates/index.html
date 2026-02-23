@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analysis</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>Sentimental Analysis</h2>
+
+        <form action="/predict" method="post">
+            <textarea name="review" rows="6" placeholder="Enter your review here..."></textarea>
+            <br>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction_text %}
+            <h3 class="{{ 'positive' if 'Positive' in prediction_text else 'negative' }}">
+                {{ prediction_text }}
+            </h3>
+        {% endif %}
+
+    </div>
+</body>
+</html>
